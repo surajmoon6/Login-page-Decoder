@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign In | Notelac RFID Systems</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary": "#006c49",
+                      "on-surface": "#191c1e",
+                      "background": "#f7f9fb",
+                      "surface-container-low": "#f2f4f6",
+                      "secondary-container": "#6cf8bb",
+                      "secondary-fixed-dim": "#4edea3",
+                      "surface-variant": "#e0e3e5",
+                      "on-secondary-container": "#00714d",
+                      "surface-container-highest": "#e0e3e5",
+                      "inverse-primary": "#adc7ff",
+                      "tertiary": "#6e3a00",
+                      "on-secondary": "#ffffff",
+                      "primary-container": "#2f5da9",
+                      "tertiary-container": "#904e00",
+                      "surface-container": "#eceef0",
+                      "tertiary-fixed-dim": "#ffb77b",
+                      "on-primary-fixed": "#001a41",
+                      "error-container": "#ffdad6",
+                      "primary-fixed": "#d8e2ff",
+                      "on-tertiary": "#ffffff",
+                      "surface": "#f7f9fb",
+                      "primary": "#0a4590",
+                      "inverse-surface": "#2d3133",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed-variant": "#6d3a00",
+                      "on-secondary-fixed": "#002113",
+                      "primary-fixed-dim": "#adc7ff",
+                      "surface-dim": "#d8dadc",
+                      "outline": "#737782",
+                      "on-tertiary-container": "#ffd0ac",
+                      "tertiary-fixed": "#ffdcc2",
+                      "on-tertiary-fixed": "#2e1500",
+                      "on-background": "#191c1e",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error": "#ffffff",
+                      "surface-bright": "#f7f9fb",
+                      "inverse-on-surface": "#eff1f3",
+                      "outline-variant": "#c3c6d3",
+                      "surface-tint": "#2f5da9",
+                      "on-primary-fixed-variant": "#0a448f",
+                      "on-primary": "#ffffff",
+                      "surface-container-high": "#e6e8ea",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-surface-variant": "#434751",
+                      "on-secondary-fixed-variant": "#005236",
+                      "on-primary-container": "#c9d9ff",
+                      "error": "#ba1a1a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "2xl": "1.5rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "display": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .liquid-gradient {
+            background: linear-gradient(135deg, #2f5da9 0%, #0a4590 100%);
+        }
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #006c49;
+            border-radius: 50%;
+            position: relative;
+        }
+        .pulse-dot::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-color: #006c49;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            opacity: 0.5;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(24px);
+        }
+
+        /* ── Dark Mode Toggle Button ── */
+        #darkToggle {
+            position: fixed;
+            top: 1.25rem;
+            right: 1.25rem;
+            z-index: 999;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0a4590;
+            box-shadow: 0 4px 16px rgba(10,69,144,0.35);
+            transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        #darkToggle:hover {
+            transform: scale(1.12) rotate(15deg);
+            box-shadow: 0 6px 24px rgba(10,69,144,0.5);
+        }
+        #darkToggle .material-symbols-outlined {
+            font-size: 20px;
+            color: #ffffff;
+            transition: color 0.3s ease;
+            font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* ── Smooth colour transition on everything ── */
+        *, *::before, *::after {
+            transition: background-color 0.35s ease, border-color 0.35s ease, color 0.25s ease;
+        }
+
+        /* ── Dark mode overrides ── */
+        .dark body                          { background-color: #0d1117; color: #e2e8f0; }
+        .dark .bg-surface                   { background-color: #0d1117 !important; }
+        .dark .bg-surface-container-lowest  { background-color: #161b27 !important; }
+        .dark .bg-surface-container-high    { background-color: #1e2d45 !important; }
+        .dark .text-on-surface              { color: #e2e8f0 !important; }
+        .dark .text-on-surface-variant      { color: #94a3b8 !important; }
+        .dark .border-outline-variant       { border-color: #2d3f5c !important; }
+        .dark input                         { background-color: #1e2d45 !important; color: #e2e8f0 !important; }
+        .dark input::placeholder            { color: #4a6080 !important; }
+        .dark footer                        { background-color: #0d1117 !important; border-color: rgba(45,63,92,0.4) !important; }
+        .dark #darkToggle                   { background: #1e2d45; border-color: rgba(255,255,255,0.1); box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+        .dark #darkToggle .material-symbols-outlined { color: #f9c846; }
+
+        /* ── Logo: invert black logo to white in dark mode ── */
+        .dark .logo-adaptive                { filter: brightness(0) invert(1); transition: filter 0.35s ease; }
+
+        /* ── Entrance animations ── */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeSlideLeft {
+            from { opacity: 0; transform: translateX(24px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        .anim-card {
+            animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .anim-left {
+            animation: fadeIn 0.8s ease both;
+        }
+        .anim-form {
+            animation: fadeSlideLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+        }
+        .anim-logo-mobile {
+            animation: fadeSlideUp 0.5s ease 0.1s both;
+        }
+        .anim-heading {
+            animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+        }
+        .anim-field-1 {
+            animation: fadeSlideUp 0.5s ease 0.3s both;
+        }
+        .anim-field-2 {
+            animation: fadeSlideUp 0.5s ease 0.4s both;
+        }
+        .anim-field-3 {
+            animation: fadeSlideUp 0.5s ease 0.5s both;
+        }
+        .anim-btn {
+            animation: fadeSlideUp 0.5s ease 0.55s both;
+        }
+        .anim-footer {
+            animation: fadeIn 0.6s ease 0.4s both;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface flex flex-col">
+<!-- Top Navigation Anchor (Manual construction based on JSON but suppressed for Login) -->
+<!-- As per instructions: "You MUST exclude the navigation shell if the page intent is: Login" -->
+<!-- Dark Mode Toggle -->
+<button id="darkToggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <span class="material-symbols-outlined" id="darkIcon">dark_mode</span>
+</button>
+
+<main class="flex items-center justify-center p-4 md:p-6">
+<div class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 bg-surface-container-lowest rounded-2xl overflow-hidden shadow-[0px_32px_64px_-12px_rgba(10,69,144,0.06)] anim-card">
+<!-- Left Side: Interactive Branding & Hero -->
+<div class="hidden md:flex relative liquid-gradient p-10 flex-col justify-between overflow-hidden anim-left">
+<!-- Abstract Pulse Texture (CSS only) -->
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="absolute top-0 right-0 w-96 h-96 bg-white rounded-full -mr-48 -mt-48 mix-blend-overlay"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-white rounded-full -ml-32 -mb-32 mix-blend-overlay"></div>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-3">
+<img src="images/Notelac Logo (256 X 87)  (2).png.png" alt="Notelac Logo" class="h-10 w-auto object-contain" style="mix-blend-mode: screen;"/>
+</div>
+</div>
+<div class="relative z-10">
+<h1 class="text-white font-headline font-extrabold text-3xl lg:text-4xl leading-tight mb-6 tracking-widest uppercase">
+                        DECODER PARAMETER REPORT
+                    </h1>
+<p class="text-primary-fixed/80 text-lg max-w-sm font-light">
+                        Experience the gold standard in RFID asset monitoring with real-time analytics and automated flow control.
+                    </p>
+</div>
+<div class="relative z-10 pt-12">
+<img alt="Tech Data Dashboard" class="rounded-xl shadow-2xl opacity-90 transform -rotate-2 hover:rotate-0 transition-transform duration-700 w-full object-cover" src="images/Tech data dashboard with glowing accents.png"/>
+</div>
+</div>
+<!-- Right Side: Login Form -->
+<div class="p-8 md:p-12 flex flex-col justify-center anim-form">
+<div class="md:hidden mb-8 flex items-center gap-2 anim-logo-mobile">
+<img src="images/Notelac Black Logo (256 X 87)  (3).png" alt="Notelac Logo" class="h-8 w-auto object-contain logo-adaptive"/>
+</div>
+<div class="mb-10 anim-heading">
+<h2 class="text-on-surface font-headline font-bold text-3xl mb-2">Welcome back</h2>
+<p class="text-on-surface-variant font-medium">Authenticate to enter the RFID monitoring dashboard</p>
+</div>
+<form action="#" class="space-y-6" onsubmit="event.preventDefault();">
+<!-- Email Input -->
+<div class="space-y-2 anim-field-1">
+<label class="block text-label-sm font-semibold text-on-surface-variant uppercase tracking-wider" for="email">User ID</label>
+<div class="relative">
+<input class="w-full bg-surface-container-high border-0 border-b-2 border-outline-variant px-0 py-3 focus:ring-0 focus:border-primary transition-all duration-300 text-on-surface font-medium placeholder:text-outline/60" id="email" name="email" placeholder="Enter your User ID" type="text"/>
+</div>
+</div>
+<!-- Password Input -->
+<div class="space-y-2 anim-field-2">
+<div class="flex items-center">
+<label class="block text-label-sm font-semibold text-on-surface-variant uppercase tracking-wider" for="password">Password</label>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-high border-0 border-b-2 border-outline-variant px-0 py-3 focus:ring-0 focus:border-primary transition-all duration-300 text-on-surface font-medium placeholder:text-outline/60" id="password" name="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-0 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary p-2" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Stay Signed In -->
+<div class="flex items-center gap-3 py-2 anim-field-3">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary/20 transition-all cursor-pointer" id="keep_signed_in" name="keep_signed_in" type="checkbox"/>
+<label class="text-body-md font-medium text-on-surface-variant cursor-pointer select-none" for="keep_signed_in">Keep me signed in</label>
+</div>
+<!-- Submit Button -->
+<button class="w-full liquid-gradient text-white font-headline font-bold py-4 rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 anim-btn" type="submit">
+                        Sign in
+                    </button>
+</form>
+</div>
+</div>
+</main>
+<!-- Footer Component (Based on JSON) -->
+<footer class="w-full py-8 mt-auto flex flex-col md:flex-row justify-between items-center px-8 border-t border-outline-variant/10 bg-surface anim-footer">
+<div class="mb-4 md:mb-0"><img src="images/Notelac Black Logo (256 X 87)  (3).png" alt="Notelac Logo" class="h-7 w-auto object-contain logo-adaptive"/></div>
+<div class="flex flex-wrap justify-center gap-6 text-label-sm font-label text-on-surface-variant">
+<a class="hover:text-secondary transition-colors duration-200 opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="hover:text-secondary transition-colors duration-200 opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="hover:text-secondary transition-colors duration-200 opacity-80 hover:opacity-100" href="#">Security</a>
+<a class="hover:text-secondary transition-colors duration-200 opacity-80 hover:opacity-100" href="#">Status</a>
+</div>
+<div class="text-label-sm font-label text-on-surface-variant mt-4 md:mt-0 opacity-60">
+            © 2026 Notelac RFID Systems. Precision &amp; Flow.
+        </div>
+</footer>
+<script>
+        // Simple micro-interaction for the sign-in button
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span>';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                // Add your redirect logic here
+            }, 1500);
+        });
+
+        // Toggle password visibility
+        const togglePass = document.querySelector('button[type="button"]');
+        const passInput = document.getElementById('password');
+        togglePass.addEventListener('click', () => {
+            const isPass = passInput.type === 'password';
+            passInput.type = isPass ? 'text' : 'password';
+            togglePass.querySelector('span').innerText = isPass ? 'visibility_off' : 'visibility';
+        });
+
+        // ── Dark Mode Toggle ──
+        const darkToggle = document.getElementById('darkToggle');
+        const darkIcon   = document.getElementById('darkIcon');
+        const htmlEl     = document.documentElement;
+
+        // Restore saved preference
+        if (localStorage.getItem('theme') === 'dark') {
+            htmlEl.classList.add('dark');
+            darkIcon.innerText = 'light_mode';
+        }
+
+        darkToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            darkIcon.innerText = isDark ? 'light_mode' : 'dark_mode';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+    </script>
+</body></html>
